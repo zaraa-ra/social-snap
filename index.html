@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Snap | Digital Photobooth</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1 class="app-title">Social Snap</h1>
+            <p class="app-subtitle">Capturing your best vibes ✨</p>
+        </header>
+
+        <main>
+            <div id="welcome-screen" class="screen active">
+                <div class="welcome-content">
+                    <div class="welcome-icon">📸</div>
+                    <h2 class="welcome-greet">Ready for your close-up?</h2>
+                    <p class="welcome-text">Capture memories with our aesthetic digital photobooth. Multiple frames, premium filters, and instant download.</p>
+                    <button class="btn-main pulse" onclick="goToTemplates()">START SESSION</button>
+                    <div class="welcome-footer">v2.0 • Pro Edition</div>
+                </div>
+            </div>
+
+            <div id="template-selection" class="screen">
+                <p class="section-label">Choose Background:</p>
+                <div class="template-grid">
+                    <div class="template-card" data-template="pattern-love"><div class="preview-box bg-love"></div><span>Love</span></div>
+                    <div class="template-card" data-template="pattern-flower"><div class="preview-box bg-flower"></div><span>Floral</span></div>
+                    <div class="template-card" data-template="pattern-zoo"><div class="preview-box bg-zoo"></div><span>Zoo</span></div>
+                    <div class="template-card" data-template="pattern-tiger"><div class="preview-box bg-tiger"></div><span>Tiger</span></div>
+                    <div class="template-card" data-template="pattern-party"><div class="preview-box bg-party"></div><span>Party</span></div>
+                </div>
+                <button class="btn-main" id="start-booth-btn" disabled>GET STARTED</button>
+            </div>
+
+            <div id="photobooth-camera" class="screen">
+                <div class="camera-stage">
+                    <div id="countdown" style="display:none;">3</div>
+                    <video id="video" autoplay playsinline></video>
+                    <div id="flash-effect"></div>
+                </div>
+                
+                <div id="mini-previews" class="mini-previews"></div>
+
+                <div class="camera-controls">
+                    <div class="control-group">
+                        <label class="control-label">Jumlah Foto</label>
+                        <div class="btn-group">
+                            <button class="btn-control active" onclick="setShots(1, this)">1</button>
+                            <button class="btn-control" onclick="setShots(3, this)">3</button>
+                            <button class="btn-control" onclick="setShots(4, this)">4</button>
+                            <button class="btn-control" onclick="setShots(6, this)">6</button>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label class="control-label">Filter Estetik</label>
+                        <select id="filter-select" onchange="applyFilter()" class="control-select">
+                            <option value="none">Normal</option>
+                            <option value="brightness(1.2) saturate(1.1) contrast(1.1)"> Cloudy</option>
+                            <option value="grayscale(100%)"> B&W</option>
+                            <option value="sepia(60%)">Retro</option>
+                            <option value="contrast(1.4) saturate(1.5)">High Saturate</option>
+                            <option value="hue-rotate(330deg) brightness(1.1)">Pinkish </option>
+                            <option value="contrast(1.1) brightness(1.1) saturate(0.5)"> Cold</option>
+                            <option value="blur(0.4px) brightness(1.1)"> Movie</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="capture-btn" class="btn-main">📸 TAKE PHOTOS</button>
+                <button id="back-to-templates" class="btn-text">Back to Templates</button>
+            </div>
+
+            <div id="result-screen" class="screen">
+                <div class="result-container">
+                    <canvas id="final-canvas"></canvas>
+                </div>
+                <button onclick="downloadPhoto()" class="btn-main">SAVE TO GALLERY</button>
+                <button onclick="retakePhoto()" class="btn-text">Take Another One</button>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

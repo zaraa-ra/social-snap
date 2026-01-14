@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Poppins:wght@400;600&display=swap');
+
+:root { --accent: #ff4d6d; --bg-pink: #fff0f3; --dark: #2b2d42; }
+
+body { background-color: var(--bg-pink); font-family: 'Poppins', sans-serif; margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; }
+
+.app-container { background: white; width: 100%; max-width: 420px; padding: 25px; border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); text-align: center; }
+
+.app-title { font-family: 'Montserrat', sans-serif; font-size: 32px; color: var(--dark); margin: 0; text-transform: uppercase; }
+.app-subtitle { color: var(--accent); font-size: 13px; margin-bottom: 25px; font-weight: 600; }
+
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.4s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* WELCOME PAGE STYLING */
+.welcome-content { padding: 30px 10px; }
+.welcome-icon { font-size: 60px; margin-bottom: 20px; animation: float 3s ease-in-out infinite; }
+.welcome-greet { font-family: 'Montserrat', sans-serif; font-size: 24px; color: var(--dark); margin-bottom: 10px; }
+.welcome-text { font-size: 14px; color: #666; line-height: 1.6; margin-bottom: 30px; }
+.welcome-footer { margin-top: 30px; font-size: 10px; color: #bbb; letter-spacing: 2px; }
+
+.pulse { animation: pulse-animation 2s infinite; }
+@keyframes pulse-animation {
+    0% { box-shadow: 0 0 0 0px rgba(255, 77, 109, 0.4); }
+    100% { box-shadow: 0 0 0 15px rgba(255, 77, 109, 0); }
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* EXISTING STYLING */
+.template-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+.template-card { cursor: pointer; border: 3px solid transparent; border-radius: 12px; padding: 5px; background: #fafafa; transition: 0.3s; }
+.template-card.selected { border-color: var(--accent); background: var(--bg-pink); }
+.preview-box { height: 60px; border-radius: 8px; margin-bottom: 5px; }
+
+.bg-love { background: #ff4d6d; } .bg-flower { background: #ffb3c1; } .bg-zoo { background: #aacc00; } .bg-tiger { background: #ff9f1c; } .bg-party { background: #2b2d42; }
+
+.camera-stage { position: relative; width: 100%; aspect-ratio: 3/4; background: #000; border-radius: 15px; overflow: hidden; margin-bottom: 15px; }
+#video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+#countdown { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 80px; color: white; font-weight: 800; z-index: 10; text-shadow: 0 0 20px rgba(0,0,0,0.5); }
+#flash-effect { position: absolute; top:0; left:0; width:100%; height:100%; background: white; opacity: 0; pointer-events: none; z-index: 5; }
+
+.mini-previews { display: flex; gap: 8px; justify-content: center; margin-bottom: 15px; min-height: 80px; }
+.mini-photo { width: 60px; height: 80px; border-radius: 6px; border: 2px solid var(--accent); object-fit: cover; }
+
+.camera-controls { text-align: left; margin-bottom: 20px; }
+.control-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #888; display: block; margin-bottom: 5px; }
+.btn-group { display: flex; background: #eee; border-radius: 10px; padding: 3px; }
+.btn-control { flex: 1; border: none; background: none; padding: 10px; cursor: pointer; font-weight: 600; border-radius: 8px; }
+.btn-control.active { background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+.control-select { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #eee; margin-top: 5px; font-family: inherit; }
+
+.btn-main { width: 100%; padding: 18px; border: none; border-radius: 15px; background: var(--dark); color: white; font-weight: 800; cursor: pointer; transition: 0.3s; font-size: 16px; }
+.btn-main:hover { background: var(--accent); }
+
+.result-container { background: #f0f0f0; padding: 15px; border-radius: 20px; margin-bottom: 20px; display: flex; justify-content: center; }
+#final-canvas { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.btn-text { background: none; border: none; color: #888; text-decoration: underline; cursor: pointer; margin-top: 15px; width: 100%; font-size: 14px; }
